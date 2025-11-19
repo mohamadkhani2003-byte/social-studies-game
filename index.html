@@ -1,17 +1,73 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html>
 <head>
 <meta charset="UTF-8">
-<title>پازل مطالعات اجتماعی - پایه نهم</title>
-<link rel="stylesheet" href="style.css">
+<title>Social Studies Challenge</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f5f5f5; }
+#container { max-width: 600px; margin: auto; padding: 20px; background: white; border-radius: 10px; }
+button { padding: 10px 20px; margin: 10px 0; cursor: pointer; }
+#question { font-size: 20px; margin-bottom: 20px; }
+#result { font-weight: bold; margin-top: 20px; }
+</style>
 </head>
 <body>
-<div id="game">
-  <h2 id="question"></h2>
-  <div id="slots"></div>
-  <div id="pieces"></div>
-  <button id="nextBtn" style="display:none">مرحله بعد</button>
+<div id="container">
+<h2>Social Studies 20-Level Challenge</h2>
+<div id="question"></div>
+<input id="answer" placeholder="پاسخ را وارد کنید">
+<button onclick="submitAnswer()">ثبت</button>
+<div id="result"></div>
 </div>
-<script src="script.js"></script>
+
+<script>
+let levels = [
+    ["1) نام پایتخت ایران چیست؟", "تهران"],
+    ["2) بزرگ‌ترین قاره جهان کدام است؟", "آسیا"],
+    ["3) چه کسی قانون جاذبه را کشف کرد؟", "نیوتن"],
+    ["4) کدام کشور بیشترین جمعیت را دارد؟", "چین"],
+    ["5) نام خلیج جنوب ایران چیست؟", "خلیج فارس"],
+    ["6) چند استان در ایران وجود دارد؟", "31"],
+    ["7) سرعت نور تقریباً چند کیلومتر در ثانیه است؟", "300000"],
+    ["8) کدام سیاره به ستاره صبح معروف است؟", "زهره"],
+    ["9) کدام درخت نماد صلح است؟", "زیتون"],
+    ["10) طولانی‌ترین رود جهان کدام است؟", "نیل"],
+    ["11) واحد پول ژاپن چیست؟", "ین"],
+    ["12) کدام کشور به سرزمین آفتاب شناخته می‌شود؟", "ژاپن"],
+    ["13) نام بلندترین کوه جهان چیست؟", "اورست"],
+    ["14) چه کسی لامپ برق را اختراع کرد؟", "ادیسون"],
+    ["15) کدام کشور بزرگ‌ترین تولیدکننده نفت است؟", "آمریکا"],
+    ["16) گرم‌ترین سیاره منظومه شمسی کدام است؟", "زهره"],
+    ["17) سخت‌ترین ماده طبیعی چیست؟", "الماس"],
+    ["18) کدام کشور بیشترین تعداد جزیره را دارد؟", "سوئد"],
+    ["19) پایتخت ایتالیا چیست؟", "رم"],
+    ["20) کدام حیوان سریع‌ترین حیوان خشکی است؟", "یوزپلنگ"]
+];
+
+let current = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = levels[current][0];
+    document.getElementById("result").innerText = "";
+    document.getElementById("answer").value = "";
+}
+
+function submitAnswer() {
+    let ans = document.getElementById("answer").value.trim();
+    if(ans === levels[current][1]){
+        document.getElementById("result").innerText = "درست!";
+        current++;
+        if(current < levels.length){
+            setTimeout(loadQuestion, 800);
+        } else {
+            document.getElementById("result").innerText = "تبریک! همه ۲۰ مرحله را تمام کردید.";
+        }
+    } else {
+        document.getElementById("result").innerText = "غلط! دوباره تلاش کن.";
+    }
+}
+
+loadQuestion();
+</script>
 </body>
 </html>
