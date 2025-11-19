@@ -1,0 +1,25 @@
+body {
+  font-family: sans-serif;
+  direction: rtl;
+  background: #eef2f7;
+  padding: 20px;
+}
+#game {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+.piece, .slot {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 10px;
+  background: #dfe7ff;
+  border-radius: 8px;
+  cursor: grab;
+}
+.slot {
+  background: #fff4c2;
+  border: 2px dashed #c9a800;
+}
